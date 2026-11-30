@@ -19,24 +19,20 @@ public class Detection {
 
     private Instant createdAt = Instant.now();
 
-    @JdbcTypeCode(SqlTypes.JSON)   
+    @JdbcTypeCode(SqlTypes.JSON)
     private List<Point> points;
+
+    private byte[] image;
 
     protected Detection() {}
 
-    public Detection(List<Point> points) {
+    public Detection(List<Point> points, byte[] image) {
         this.points = points;
+        this.image = image;
     }
 
-    public Long getId() { 
-        return id; 
-    }
-    
-    public Instant getCreatedAt() { 
-        return createdAt; 
-    }
-
-    public List<Point> getPoints() { 
-        return points; 
-    }
+    public Long getId() { return id; }
+    public Instant getCreatedAt() { return createdAt; }
+    public List<Point> getPoints() { return points; }
+    public byte[] getImage() { return image; }
 }

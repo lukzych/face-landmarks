@@ -45,7 +45,7 @@ function drawPoints(result) {
 }
 
 function guideBox() {
-  const size = Math.round(canvas.height * 0.7);
+  const size = Math.round(Math.min(canvas.width, canvas.height) * 0.7);
   return {
     x: Math.round((canvas.width - size) / 2),
     y: Math.round((canvas.height - size) / 2),
@@ -55,7 +55,16 @@ function guideBox() {
 
 
 startBtn.addEventListener("click", async () => {
-  stream = await navigator.mediaDevices.getUserMedia({ video: true });
+  if (!navigator.mediaDevices) {
+    document.getElementById("status").textContent = "Kamera wymaga połączenia HTTPS.";
+    return;
+  }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+  } catch (e) {
+    document.getElementById("status").textContent = "Brak dostępu do kamery: " + e.message;
+    return;
+  }
   video.style.display = "";
   video.srcObject = stream;
   await video.play();
